@@ -1,0 +1,130 @@
+<section class="legal-page">
+  <header class="legal-header card-surface">
+    <span class="legal-badge" data-i18n="terms_badge">Cadre d'utilisation</span>
+    <h1 class="legal-title" data-i18n="terms_title">Conditions d'Utilisation — Synchro-Note</h1>
+    <p class="legal-meta" data-i18n="terms_updated">Dernière mise à jour : Juin 2026</p>
+  </header>
+
+  <div class="legal-sections">
+    <article class="card-surface legal-card">
+      <h2 class="legal-section-title" data-i18n="terms_s1_title">1. Objet de l'application</h2>
+      <p class="legal-text" data-i18n="terms_s1_body">
+        Synchro-Note est une application d'organisation personnelle permettant de rédiger et gérer des notes, un agenda et un planning, avec la possibilité de synchroniser ses sauvegardes via l'espace Google Drive de l'utilisateur.
+      </p>
+    </article>
+
+    <article class="card-surface legal-card">
+      <h2 class="legal-section-title" data-i18n="terms_s2_title">2. Compte Google, sauvegardes et suppression</h2>
+      <ul class="legal-list">
+        <li data-i18n="terms_s2_item1">
+          L'utilisation de la synchronisation repose sur votre propre compte Google et votre espace Google Drive personnel.
+        </li>
+        <li data-i18n="terms_s2_item2">
+          Vous restez seul responsable de vos notes, de vos sauvegardes et des actions effectuées depuis votre compte ou les paramètres de l'application.
+        </li>
+        <li data-i18n="terms_s2_item3">
+          La déconnexion n'efface pas automatiquement vos sauvegardes existantes sur Google Drive, tandis que la suppression manuelle depuis les paramètres de l'application supprime définitivement les notes synchronisées du cloud.
+        </li>
+      </ul>
+    </article>
+
+    <article class="card-surface legal-card">
+      <h2 class="legal-section-title" data-i18n="terms_s3_title">3. Usage autorisé et fonctionnement local</h2>
+      <p class="legal-text" data-i18n="terms_s3_body">
+        Vous vous engagez à utiliser Synchro-Note de manière légale et conforme à sa destination. Les thèmes visuels et illustrations saisonnières fonctionnent localement sur l'appareil sans dépendre d'un serveur externe. L'éditeur peut faire évoluer, modifier ou mettre à jour l'application et ce site vitrine à tout moment.
+      </p>
+    </article>
+
+    <article class="card-surface legal-card">
+      <h2 class="legal-section-title" data-i18n="terms_s4_title">4. Limitation de responsabilité et contact</h2>
+      <p class="legal-text" data-i18n="terms_s4_body">
+        Synchro-Note est fournie « en l'état » selon la disponibilité de l'appareil, du système d'exploitation et des services tiers tels que Google Drive. Pour toute question ou demande d'assistance, rendez-vous sur la page Contact.
+      </p>
+      <div class="legal-actions">
+        <button type="button" class="btn-accent" data-go-index="3" data-i18n="cta_contact">
+          Nous contacter
+        </button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .legal-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .legal-header {
+    padding: clamp(1.25rem, 3.5vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .legal-badge {
+    display: inline-block;
+    padding: 0.32rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background-color: var(--accent-soft-color);
+    color: var(--accent-color);
+  }
+
+  .legal-title {
+    margin: 0;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    line-height: 1.25;
+    color: var(--text-color);
+  }
+
+  .legal-meta {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted-text-color);
+  }
+
+  .legal-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .legal-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .legal-section-title {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    color: var(--text-color);
+  }
+
+  .legal-text {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--muted-text-color);
+  }
+
+  .legal-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--muted-text-color);
+  }
+
+  .legal-actions {
+    margin-top: 0.35rem;
+  }
+</style>

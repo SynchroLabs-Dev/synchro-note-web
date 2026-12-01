@@ -1,0 +1,161 @@
+<section class="legal-page">
+  <header class="legal-header card-surface">
+    <span class="legal-badge" data-i18n="privacy_badge">Protection des données</span>
+    <h1 class="legal-title" data-i18n="privacy_title">Politique de Confidentialité — Synchro-Note</h1>
+    <p class="legal-meta" data-i18n="privacy_updated">Dernière mise à jour : Juin 2026</p>
+  </header>
+
+  <div class="legal-sections">
+    <article class="card-surface legal-card">
+      <h2 class="legal-section-title" data-i18n="privacy_s1_title">1. Respect total de votre vie privée</h2>
+      <p class="legal-text" data-i18n="privacy_s1_body">
+        L'application Synchro-Note ne collecte, ne vend, ni ne partage aucune donnée personnelle. Nous n'avons aucun serveur externe : toutes vos notes restent exclusivement les vôtres.
+      </p>
+    </article>
+
+    <article class="card-surface legal-card">
+      <h2 class="legal-section-title" data-i18n="privacy_s2_title">2. Thèmes visuels et dynamiques (Fonctionnement hors ligne)</h2>
+      <p class="legal-text" data-i18n="privacy_s2_body">
+        L'application intègre des thèmes visuels et des illustrations dynamiques (liés aux saisons, aux mois et aux fêtes calendaires) au niveau du calendrier. Ces éléments graphiques sont entièrement embarqués et gérés localement sur votre appareil. Ils s'activent de manière autonome sans aucune connexion à un serveur externe et ne collectent aucune information.
+      </p>
+    </article>
+
+    <article class="card-surface legal-card">
+      <h2 class="legal-section-title" data-i18n="privacy_s3_title">3. Authentification et Stockage Google Drive</h2>
+      <p class="legal-text" data-i18n="privacy_s3_intro">
+        Pour synchroniser vos notes, Synchro-Note utilise votre espace personnel Google Drive :
+      </p>
+      <ul class="legal-list">
+        <li data-i18n="privacy_s3_item1">
+          Synchro-Note accède uniquement à votre adresse e-mail afin de vous identifier.
+        </li>
+        <li data-i18n="privacy_s3_item2">
+          Nous ne voyons et ne stockons jamais votre mot de passe Google.
+        </li>
+        <li data-i18n="privacy_s3_item3">
+          Lorsque vous choisissez de sauvegarder vos notes sur votre espace Google Drive, vos données sont protégées et chiffrées (brouillées de manière sécurisée) afin que personne d'autre que vous ne puisse y accéder.
+        </li>
+      </ul>
+    </article>
+
+    <article class="card-surface legal-card">
+      <h2 class="legal-section-title" data-i18n="privacy_s4_title">4. Déconnexion et Gestion de vos Données</h2>
+      <ul class="legal-list">
+        <li>
+          <strong data-i18n="privacy_s4_logout_label">Déconnexion :</strong>
+          <span data-i18n="privacy_s4_logout_text">
+            Vous pouvez vous déconnecter de votre compte à tout moment depuis les paramètres de l'application.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="privacy_s4_keep_label">Conservation :</strong>
+          <span data-i18n="privacy_s4_keep_text">
+            Lors de la déconnexion, vos données restent stockées sur votre espace Drive. Elles ne sont pas supprimées automatiquement.
+          </span>
+        </li>
+        <li>
+          <strong data-i18n="privacy_s4_delete_label">Suppression manuelle :</strong>
+          <span data-i18n="privacy_s4_delete_text">
+            Si vous souhaitez supprimer définitivement vos notes du cloud, vous pouvez le faire directement et à tout moment depuis les paramètres de l'application.
+          </span>
+        </li>
+      </ul>
+    </article>
+
+    <article class="card-surface legal-card">
+      <h2 class="legal-section-title" data-i18n="privacy_s5_title">5. Contact</h2>
+      <p class="legal-text" data-i18n="privacy_s5_body">
+        Pour toute question concernant cette politique de confidentialité ou la gestion de vos données, vous pouvez nous joindre directement depuis la rubrique Contact.
+      </p>
+      <div class="legal-actions">
+        <button type="button" class="btn-accent" data-go-index="3" data-i18n="cta_contact">
+          Nous contacter
+        </button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .legal-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .legal-header {
+    padding: clamp(1.25rem, 3.5vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .legal-badge {
+    display: inline-block;
+    padding: 0.32rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background-color: var(--accent-soft-color);
+    color: var(--accent-color);
+  }
+
+  .legal-title {
+    margin: 0;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    line-height: 1.25;
+    color: var(--text-color);
+  }
+
+  .legal-meta {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted-text-color);
+  }
+
+  .legal-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .legal-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .legal-section-title {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    color: var(--text-color);
+  }
+
+  .legal-text {
+    margin: 0;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--muted-text-color);
+  }
+
+  .legal-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: var(--muted-text-color);
+  }
+
+  .legal-list strong {
+    color: var(--text-color);
+  }
+
+  .legal-actions {
+    margin-top: 0.35rem;
+  }
+</style>

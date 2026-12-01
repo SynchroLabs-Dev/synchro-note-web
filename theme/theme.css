@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Synchro-Note Web — Thème centralisé (Clair / Sombre / Couleurs de l'app)
+   ========================================================================== */
+
+:root,
+:root[data-theme="light"] {
+  /* Couleurs de marque issues de AppTheme */
+  --primary-blue: #1A237E;
+  --accent-color: #E68A38;
+  --accent-soft-color: rgba(230, 138, 56, 0.16);
+  --hover-color: rgba(26, 35, 126, 0.06);
+
+  /* Surfaces et fonds (Mode Clair) */
+  --bg-color: #FFFFFF;
+  --surface-color: #F9FAFB;
+  --card-color: #FFFFFF;
+  --topbar-bg: #1A237E;
+  --topbar-text: #FFFFFF;
+  --border-color: #E5E7EB;
+
+  /* Textes */
+  --text-color: #111827;
+  --muted-text-color: #6B7280;
+  --accent-text-color: #FFFFFF;
+}
+
+:root[data-theme="dark"] {
+  /* Couleurs de marque issues de AppTheme (Mode Sombre) */
+  --primary-blue: #1A237E;
+  --accent-color: #E68A38;
+  --accent-soft-color: rgba(230, 138, 56, 0.18);
+  --hover-color: rgba(230, 138, 56, 0.10);
+
+  /* Surfaces et fonds (Mode Sombre) */
+  --bg-color: #121212;
+  --surface-color: #1E1E1E;
+  --card-color: #1E1E1E;
+  --topbar-bg: #1A237E;
+  --topbar-text: #FFFFFF;
+  --border-color: #2E2E2E;
+
+  /* Textes */
+  --text-color: #F3F4F6;
+  --muted-text-color: #9CA3AF;
+  --accent-text-color: #121212;
+}
+
+/* Base globale */
+html,
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* AppBar : bleu fixe #1A237E en mode clair ET en mode sombre */
+header.synchro-topbar,
+:root[data-theme="light"] header.synchro-topbar,
+:root[data-theme="dark"] header.synchro-topbar {
+  background-color: #1A237E;
+  color: #FFFFFF;
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+header.synchro-topbar .brand-title,
+:root[data-theme="light"] header.synchro-topbar .brand-title,
+:root[data-theme="dark"] header.synchro-topbar .brand-title {
+  color: #FFFFFF;
+}
+
+header.synchro-topbar .icon-btn,
+header.synchro-topbar .chip-btn,
+:root[data-theme="light"] header.synchro-topbar .icon-btn,
+:root[data-theme="light"] header.synchro-topbar .chip-btn,
+:root[data-theme="dark"] header.synchro-topbar .icon-btn,
+:root[data-theme="dark"] header.synchro-topbar .chip-btn {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+header.synchro-topbar .icon-btn:hover,
+header.synchro-topbar .chip-btn:hover,
+:root[data-theme="light"] header.synchro-topbar .icon-btn:hover,
+:root[data-theme="light"] header.synchro-topbar .chip-btn:hover,
+:root[data-theme="dark"] header.synchro-topbar .icon-btn:hover,
+:root[data-theme="dark"] header.synchro-topbar .chip-btn:hover {
+  background-color: var(--accent-color);
+  color: var(--accent-text-color);
+  border-color: var(--accent-color);
+}
+
+/* Barre latérale / Menu hamburger */
+aside.synchro-sidebar {
+  background-color: var(--surface-color);
+  border-right-color: var(--border-color);
+}
+
+.sidebar-label {
+  color: var(--muted-text-color);
+}
+
+.nav-item-btn {
+  color: var(--text-color);
+}
+
+.nav-item-btn:hover {
+  background-color: var(--hover-color);
+}
+
+.nav-item-btn.is-active {
+  background-color: var(--accent-soft-color);
+  color: var(--accent-color);
+}
+
+/* Composants réutilisables */
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--accent-color);
+  color: var(--accent-text-color);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-accent:hover {
+  opacity: 0.92;
+}
+
+.card-surface {
+  background-color: var(--card-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem;
+}

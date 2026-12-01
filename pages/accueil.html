@@ -1,0 +1,171 @@
+<section class="welcome-page">
+  <div class="welcome-hero card-surface">
+    <div class="welcome-logo-wrap">
+      <img
+        src="assets/synchro_base.png"
+        alt="Logo Synchro-Note"
+        class="welcome-logo"
+        data-seasonal-logo
+      />
+    </div>
+
+    <span class="welcome-badge" data-i18n="welcome_badge">Bienvenue sur Synchro-Note</span>
+    <h1 class="welcome-title" data-i18n="welcome_title">Organisez vos notes, votre agenda et votre planning en toute simplicité</h1>
+    <p class="welcome-subtitle" data-i18n="welcome_subtitle">
+      Retrouvez l'essentiel de votre organisation au quotidien dans une interface claire, rapide et respectueuse de vos données.
+    </p>
+
+    <div class="welcome-actions">
+      <button type="button" class="btn-accent" data-go-index="1" data-i18n="cta_privacy">
+        Politique de confidentialité
+      </button>
+      <button type="button" class="btn-secondary" data-go-index="3" data-i18n="cta_contact">
+        Nous contacter
+      </button>
+    </div>
+  </div>
+
+  <div class="welcome-features">
+    <article class="card-surface feature-card">
+      <h2 class="feature-title" data-i18n="feat_notes_title">Notes &amp; Agenda</h2>
+      <p class="feature-desc" data-i18n="feat_notes_desc">
+        Gardez vos idées, tâches et rendez-vous structurés au même endroit.
+      </p>
+    </article>
+
+    <article class="card-surface feature-card">
+      <h2 class="feature-title" data-i18n="feat_schedule_title">Calendrier &amp; Planning</h2>
+      <p class="feature-desc" data-i18n="feat_schedule_desc">
+        Visualisez vos journées et vos échéances sans vous perdre.
+      </p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .welcome-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .welcome-hero {
+    text-align: center;
+    padding: clamp(1.35rem, 4vw, 2.25rem) clamp(1rem, 3vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.95rem;
+  }
+
+  .welcome-logo-wrap {
+    width: clamp(84px, 22vw, 108px);
+    height: clamp(84px, 22vw, 108px);
+    border-radius: 22px;
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+    background-color: var(--surface-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .welcome-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .welcome-badge {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    background-color: var(--accent-soft-color);
+    color: var(--accent-color);
+  }
+
+  .welcome-title {
+    margin: 0;
+    max-width: 680px;
+    font-size: clamp(1.3rem, 3.2vw, 2.05rem);
+    line-height: 1.25;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+  }
+
+  .welcome-subtitle {
+    margin: 0;
+    max-width: 600px;
+    font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+    line-height: 1.6;
+    color: var(--muted-text-color);
+  }
+
+  .welcome-actions {
+    margin-top: 0.4rem;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .welcome-actions .btn-accent,
+  .welcome-actions .btn-secondary {
+    min-height: 44px;
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.25rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+  }
+
+  .welcome-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .feature-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+    color: var(--text-color);
+  }
+
+  .feature-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--muted-text-color);
+  }
+
+  @media (max-width: 640px) {
+    .welcome-features {
+      grid-template-columns: 1fr;
+    }
+
+    .welcome-actions {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 360px;
+    }
+  }
+</style>

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-device="desktop">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Synchro-Note</title>
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="assets/synchro_base.png" />
+
+  <!-- Feuille de style du thème (clair / sombre / couleur d'accentuation) -->
+  <link rel="stylesheet" href="theme/theme.css" />
+
+  <!-- Styles de base de la coquille globale (équivalent du builder/wrapper de main.dart) -->
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      /* Sécurité responsive : évite les textes trop minuscules ou démesurés */
+      font-size: clamp(14px, 1vw + 10px, 18px);
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Adaptation de base selon l'appareil */
+    html[data-device="mobile"] {
+      font-size: clamp(14px, 3.6vw, 15.5px);
+    }
+
+    html[data-device="tablet"] {
+      font-size: clamp(15px, 1.4vw + 10px, 17px);
+    }
+
+    html[data-device="desktop"] {
+      font-size: clamp(15px, 0.8vw + 11px, 18px);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      background-color: var(--bg-color, #ffffff);
+      color: var(--text-color, #111827);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    html[data-theme="light"] body {
+      background-color: #ffffff;
+      color: #111827;
+    }
+
+    html[data-theme="dark"] body {
+      background-color: #121212;
+      color: #f3f4f6;
+    }
+
+    #app-root {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+<body>
+  <!-- Conteneur principal où viendra se monter home_page.html -->
+  <div id="app-root"></div>
+
+  <!-- Dictionnaire de traductions (FR / EN) -->
+  <script src="lang/translations.js"></script>
+
+  <!-- Gestionnaire des logos saisonniers / événementiels -->
+  <script src="theme/seasonal_logo.js"></script>
+
+  <!-- Initialisation globale (équivalent de main() et SynchroApp dans main.dart) -->
+  <script>
+    const SynchroCore = {
+      STORAGE_LANG_KEY: 'language_code',
+      STORAGE_THEME_KEY: 'theme_mode',
+      SUPPORTED_LANGS: ['fr', 'en'],
+
+      init() {
+        const lang = this.resolveLanguage();
+        const theme = this.resolveTheme();
+
+        this.applyDeviceType();
+        this.bindGlobalEvents();
+        this.applyLanguage(lang, false);
+        this.applyTheme(theme, false);
+        this.loadHomePage();
+      },
+
+      detectDeviceType() {
+        const width = window.innerWidth || document.documentElement.clientWidth || 1200;
+        const hasTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+
+        if (width <= 640) {
+          return 'mobile';
+        }
+        if (width <= 1024 || (hasTouch && width <= 1180)) {
+          return 'tablet';
+        }
+        return 'desktop';
+      },
+
+      applyDeviceType() {
+        const device = this.detectDeviceType();
+        const prev = document.documentElement.getAttribute('data-device');
+        document.documentElement.setAttribute('data-device', device);
+
+        if (prev !== device) {
+          document.dispatchEvent(new CustomEvent('synchro:devicechange', { detail: { device } }));
+        }
+      },
+
+      bindGlobalEvents() {
+        // Mise à jour automatique si l'écran est redimensionné ou pivoté (ex: tablette/mobile)
+        window.addEventListener('resize', () => this.applyDeviceType(), { passive: true });
+        window.addEventListener('orientationchange', () => this.applyDeviceType(), { passive: true });
+
+        // Délégation fiable même quand home_page.html est chargé via fetch()
+        document.addEventListener('click', (event) => {
+          const themeBtn = event.target.closest('#theme-toggle-btn');
+          if (themeBtn) {
+            event.preventDefault();
+            this.toggleTheme();
+            return;
+          }
+
+          const langBtn = event.target.closest('#lang-toggle-btn');
+          if (langBtn) {
+            event.preventDefault();
+            const current = document.documentElement.lang === 'en' ? 'en' : 'fr';
+            const next = current === 'fr' ? 'en' : 'fr';
+            this.applyLanguage(next, true);
+          }
+        });
+      },
+
+      resolveLanguage() {
+        try {
+          const saved = localStorage.getItem(this.STORAGE_LANG_KEY);
+          if (saved && this.SUPPORTED_LANGS.includes(saved)) {
+            return saved;
+          }
+        } catch (e) {
+          console.warn('Impossible de lire la langue enregistrée :', e);
+        }
+
+        const browserLang = (navigator.language || 'fr').slice(0, 2).toLowerCase();
+        return this.SUPPORTED_LANGS.includes(browserLang) ? browserLang : 'fr';
+      },
+
+      resolveTheme() {
+        try {
+          const saved = localStorage.getItem(this.STORAGE_THEME_KEY);
+          if (saved === 'light' || saved === 'dark') {
+            return saved;
+          }
+        } catch (e) {
+          console.warn('Impossible de lire le thème enregistré :', e);
+        }
+
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          return 'dark';
+        }
+        return 'light';
+      },
+
+      syncThemeButtonIcon(theme) {
+        const btn = document.getElementById('theme-toggle-btn');
+        if (!btn) return;
+        // En mode sombre, on affiche le soleil pour passer au clair ; en mode clair, la lune pour passer au sombre
+        btn.innerHTML = theme === 'dark' ? '&#9728;' : '&#9790;';
+      },
+
+      syncLangButtonLabel(lang) {
+        const btn = document.getElementById('lang-toggle-btn');
+        if (!btn) return;
+        btn.textContent = lang.toUpperCase();
+      },
+
+      applyLanguage(lang, persist = true) {
+        const targetLang = this.SUPPORTED_LANGS.includes(lang) ? lang : 'fr';
+        document.documentElement.lang = targetLang;
+
+        if (persist) {
+          try {
+            localStorage.setItem(this.STORAGE_LANG_KEY, targetLang);
+          } catch (e) {
+            console.warn('Impossible de sauvegarder la langue :', e);
+          }
+        }
+
+        // Met à jour tous les éléments portant l'attribut data-i18n="cle"
+        if (window.TRANSLATIONS && window.TRANSLATIONS[targetLang]) {
+          const dict = window.TRANSLATIONS[targetLang];
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (dict[key] !== undefined) {
+              el.textContent = dict[key];
+            }
+          });
+          if (dict.app_title) {
+            document.title = dict.app_title;
+          }
+        }
+
+        this.syncLangButtonLabel(targetLang);
+        document.dispatchEvent(new CustomEvent('synchro:langchange', { detail: { lang: targetLang } }));
+      },
+
+      applyTheme(theme, persist = true) {
+        const targetTheme = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', targetTheme);
+
+        if (persist) {
+          try {
+            localStorage.setItem(this.STORAGE_THEME_KEY, targetTheme);
+          } catch (e) {
+            console.warn('Impossible de sauvegarder le thème :', e);
+          }
+        }
+
+        this.syncThemeButtonIcon(targetTheme);
+        document.dispatchEvent(new CustomEvent('synchro:themechange', { detail: { theme: targetTheme } }));
+      },
+
+      toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme') || 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        this.applyTheme(next, true);
+      },
+
+      async loadHomePage() {
+        const root = document.getElementById('app-root');
+        if (!root) return;
+
+        try {
+          const response = await fetch('home_page.html');
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          root.innerHTML = await response.text();
+
+          // Ré-exécute les scripts éventuellement inclus dans home_page.html
+          root.querySelectorAll('script').forEach((oldScript) => {
+            const newScript = document.createElement('script');
+            if (oldScript.src) {
+              newScript.src = oldScript.src;
+            } else {
+              newScript.textContent = oldScript.textContent;
+            }
+            oldScript.replaceWith(newScript);
+          });
+
+          // Ré-applique l'appareil, la langue, l'icône de thème et le logo saisonnier après injection
+          this.applyDeviceType();
+          const activeLang = document.documentElement.lang || 'fr';
+          const activeTheme = document.documentElement.getAttribute('data-theme') || 'light';
+          this.applyLanguage(activeLang, false);
+          this.syncThemeButtonIcon(activeTheme);
+          if (window.SeasonalLogoManager && typeof window.SeasonalLogoManager.applyToDom === 'function') {
+            window.SeasonalLogoManager.applyToDom();
+          }
+        } catch (err) {
+          console.error('Erreur lors du chargement de home_page.html :', err);
+          root.innerHTML = `
+            <main style="padding: 2rem; text-align: center;">
+              <h1>Synchro-Note</h1>
+              <p>Impossible de charger <code>home_page.html</code>. Vérifie que tu utilises bien Live Server ou un serveur local.</p>
+            </main>
+          `;
+        }
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => SynchroCore.init());
+  </script>
+</body>
+</html>

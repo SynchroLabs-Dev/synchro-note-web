@@ -1,0 +1,214 @@
+<section class="contact-page">
+  <header class="contact-header card-surface">
+    <span class="contact-badge" data-i18n="contact_badge">Assistance & Échanges</span>
+    <h1 class="contact-title" data-i18n="contact_title">Contactez l'équipe Synchro-Note</h1>
+    <p class="contact-subtitle" data-i18n="contact_subtitle">
+      Une question sur l'application, la synchronisation Google Drive ou vos données ? Écrivez-nous directement par e-mail.
+    </p>
+  </header>
+
+  <div class="contact-grid">
+    <article class="card-surface contact-card">
+      <h2 class="contact-card-title" data-i18n="contact_email_title">Adresse e-mail officielle</h2>
+      <p class="contact-card-text" data-i18n="contact_email_desc">
+        Pour toute demande d'assistance, suggestion ou question relative à la confidentialité :
+      </p>
+
+      <div class="contact-email-box">
+        <span class="contact-email-value" id="contact-email-address">daizentest5@gmail.com</span>
+      </div>
+
+      <div class="contact-actions">
+        <a
+          href="mailto:daizentest5@gmail.com?subject=Synchro-Note%20-%20Contact"
+          class="btn-accent"
+          data-i18n="contact_send_btn"
+        >
+          Envoyer un e-mail
+        </a>
+        <button
+          type="button"
+          class="btn-secondary-outline"
+          id="copy-contact-email-btn"
+          data-email="daizentest5@gmail.com"
+          data-i18n="contact_copy_btn"
+        >
+          Copier l'adresse
+        </button>
+      </div>
+      <p class="contact-copy-feedback" id="contact-copy-feedback" aria-live="polite"></p>
+    </article>
+
+    <article class="card-surface contact-card">
+      <h2 class="contact-card-title" data-i18n="contact_tips_title">Pour une réponse plus rapide</h2>
+      <ul class="contact-list">
+        <li data-i18n="contact_tip1">
+          Précisez l'objet de votre message (question générale, synchronisation Google Drive, bug ou suggestion).
+        </li>
+        <li data-i18n="contact_tip2">
+          Indiquez si besoin le modèle de votre appareil ou la version de l'application utilisée.
+        </li>
+        <li data-i18n="contact_tip3">
+          Ne communiquez jamais votre mot de passe Google : nous ne vous le demanderons jamais.
+        </li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const copyBtn = document.getElementById('copy-contact-email-btn');
+    const feedback = document.getElementById('contact-copy-feedback');
+    if (!copyBtn || !feedback) return;
+
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email') || 'daizentest5@gmail.com';
+      const lang = document.documentElement.getAttribute('lang') || 'fr';
+      const copiedMsg = lang === 'en' ? 'Email address copied!' : 'Adresse e-mail copiée !';
+
+      try {
+        await navigator.clipboard.writeText(email);
+        feedback.textContent = copiedMsg;
+      } catch (_) {
+        const tempInput = document.createElement('input');
+        tempInput.value = email;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        feedback.textContent = copiedMsg;
+      }
+
+      window.setTimeout(() => {
+        feedback.textContent = '';
+      }, 2500);
+    });
+  })();
+</script>
+
+<style>
+  .contact-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .contact-header {
+    padding: clamp(1.25rem, 3.5vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  .contact-badge {
+    display: inline-block;
+    padding: 0.32rem 0.78rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background-color: var(--accent-soft-color);
+    color: var(--accent-color);
+  }
+
+  .contact-title {
+    margin: 0;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    line-height: 1.25;
+    color: var(--text-color);
+  }
+
+  .contact-subtitle {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--muted-text-color);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-card-title {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    color: var(--text-color);
+  }
+
+  .contact-card-text {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--muted-text-color);
+  }
+
+  .contact-email-box {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    background-color: var(--accent-soft-color);
+    border: 1px solid var(--border-color);
+    word-break: break-all;
+  }
+
+  .contact-email-value {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--accent-color);
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.15rem;
+  }
+
+  .btn-secondary-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.15rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    color: var(--text-color);
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-secondary-outline:hover {
+    background-color: var(--hover-color);
+  }
+
+  .contact-copy-feedback {
+    margin: 0;
+    min-height: 1.2em;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--accent-color);
+  }
+
+  .contact-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--muted-text-color);
+  }
+</style>
